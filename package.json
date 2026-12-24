@@ -13,16 +13,19 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "next": "16.3.1",
+    "next": "16.5.2",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "1.14.4",
+    "@opennextjs/cloudflare": "1.21.2",
     "@tailwindcss/postcss": "^4",
     "eslint": "^9",
-    "eslint-config-next": "16.3.1",
+    "eslint-config-next": "16.5.2",
     "tailwindcss": "^4",
     "wrangler": "^4.38.0"
+  },
+  "overrides": {
+    "sharp": "file:./stubs/sharp"
   }
 }
