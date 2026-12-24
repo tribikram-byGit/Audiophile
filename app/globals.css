@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
+:root,
+:root[data-theme="light"] {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1a1a1a;
+  --accent: #1db954;
+  --accent-text: #ffffff;
+  --surface: #7eaa04;
+  --surface-elevated: #6f9603;
+  --surface-hover: #86b305;
+  --muted: #4b5a4d;
+  --border-subtle: rgba(0, 0, 0, 0.1);
+  --shadow-medium: 0 8px 16px rgba(0, 0, 0, 0.12);
+  --shadow-heavy: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --player-bg: #181818;
+  --player-text: #ffffff;
+  --player-muted: #b3b3b3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #1a1a1a;
+    --foreground: #f2f2f2;
+    --accent: #1ed760;
+    --accent-text: #121212;
+    --surface: #0e2e13;
+    --surface-elevated: #143b1a;
+    --surface-hover: #194721;
+    --muted: #b3b3b3;
+    --border-subtle: rgba(255, 255, 255, 0.1);
+    --shadow-medium: 0 8px 16px rgba(0, 0, 0, 0.35);
+    --shadow-heavy: 0 8px 24px rgba(0, 0, 0, 0.5);
+    --player-bg: #121212;
+    --player-text: #ffffff;
+    --player-muted: #b3b3b3;
+  }
+}
+
+:root[data-theme="dark"] {
+  --background: #1a1a1a;
+  --foreground: #f2f2f2;
+  --accent: #1ed760;
+  --accent-text: #121212;
+  --surface: #0e2e13;
+  --surface-elevated: #143b1a;
+  --surface-hover: #194721;
+  --muted: #b3b3b3;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --shadow-medium: 0 8px 16px rgba(0, 0, 0, 0.35);
+  --shadow-heavy: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --player-bg: #121212;
+  --player-text: #ffffff;
+  --player-muted: #b3b3b3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
 }

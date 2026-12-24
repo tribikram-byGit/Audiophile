@@ -2,12 +2,54 @@
 
 import { useEffect, useRef, useState } from "react";
 
+function PlayIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+      <path d="M8 5.5v13l11-6.5L8 5.5Z" />
+    </svg>
+  );
+}
+
+function PauseIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-current">
+      <path d="M7 5.5h3v13H7zm7 0h3v13h-3z" />
+    </svg>
+  );
+}
+
+function VolumeIcon({ muted, volume }) {
+  if (muted || volume === 0) {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 9v6h3.2L11 19V5L7.2 9H4Z" fill="currentColor" stroke="none" />
+        <path d="m15 9 5 6m0-6-5 6" />
+      </svg>
+    );
+  }
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 9v6h3.2L11 19V5L7.2 9H4Z" fill="currentColor" stroke="none" />
+      {volume < 0.5 ? (
+        <path d="M15 10a3 3 0 0 1 0 4" />
+      ) : (
+        <>
+          <path d="M15 9a4 4 0 0 1 0 6" />
+          <path d="M18.5 6.5a7 7 0 0 1 0 11" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 export default function AudioPlayer({
   station,
   shouldPlay,
   onPlayHandled,
 }) {
   const audioRef = useRef(null);
+  const isSwitchingRef = useRef(false);
+  const playRequestRef = useRef(0);
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -16,75 +58,62 @@ export default function AudioPlayer({
   const [error, setError] = useState("");
 
   /*
-   * Load a new station whenever the station changes.
+   * Load and play a station when the user selects one.
    */
   useEffect(() => {
     const audio = audioRef.current;
 
-    if (!audio || !station) {
+    if (!audio || !station || !shouldPlay) {
       return;
     }
 
-    const streamUrl =
-      station.url_resolved || station.url;
+    const streamUrl = station.url_resolved || station.url;
 
     if (!streamUrl) {
       setError("This station has no stream URL.");
       setIsPlaying(false);
       setIsLoading(false);
-
+      onPlayHandled?.();
       return;
     }
 
-    // Stop the previous station
-    audio.pause();
-
-    // Reset states
-    setIsPlaying(false);
+    const requestId = ++playRequestRef.current;
     setError("");
     setIsLoading(true);
+    isSwitchingRef.current = true;
 
-    // Load new stream
+    // Setting src and calling play() switches streams without an extra pause gap.
     audio.src = streamUrl;
-    audio.load();
+    const playPromise = audio.play();
 
-    /*
-     * If the user selected the station,
-     * start playing it.
-     */
-    if (shouldPlay) {
-      audio
-        .play()
-        .then(() => {
-          setIsPlaying(true);
-          setIsLoading(false);
-        })
-        .catch((err) => {
-          console.error("Playback error:", err);
-
-          setIsPlaying(false);
-          setIsLoading(false);
-
-          setError("Click Play to start this station.");
-        })
-        .finally(() => {
-          // Tell page.js that we've handled the play request
+    playPromise
+      .then(() => {
+        if (playRequestRef.current !== requestId) return;
+        setIsPlaying(true);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        if (playRequestRef.current !== requestId) return;
+        // AbortError happens when a newer station selection interrupts this one.
+        if (err?.name === "AbortError") {
+          return;
+        }
+        console.error("Playback error:", err);
+        setIsPlaying(false);
+        setIsLoading(false);
+        setError("Click Play to start this station.");
+      })
+      .finally(() => {
+        if (playRequestRef.current === requestId) {
+          isSwitchingRef.current = false;
           onPlayHandled?.();
-        });
-    }
-
+        }
+      });
   }, [station, shouldPlay, onPlayHandled]);
 
-
-  /*
-   * Play / Pause button
-   */
   function togglePlay() {
     const audio = audioRef.current;
-
-    if (!audio || !station) {
-      return;
-    }
+    if (!audio || !station) return;
 
     if (audio.paused) {
       setIsLoading(true);
@@ -98,10 +127,8 @@ export default function AudioPlayer({
         })
         .catch((err) => {
           console.error("Playback error:", err);
-
           setIsPlaying(false);
           setIsLoading(false);
-
           setError("Unable to play this station.");
         });
     } else {
@@ -110,34 +137,18 @@ export default function AudioPlayer({
     }
   }
 
-
-  /*
-   * Mute / Unmute
-   */
   function toggleMute() {
     const audio = audioRef.current;
-
-    if (!audio) {
-      return;
-    }
+    if (!audio) return;
 
     audio.muted = !audio.muted;
-
     setIsMuted(audio.muted);
   }
 
-
-  /*
-   * Volume
-   */
   function handleVolumeChange(event) {
     const newVolume = Number(event.target.value);
-
     const audio = audioRef.current;
-
-    if (!audio) {
-      return;
-    }
+    if (!audio) return;
 
     audio.volume = newVolume;
 
@@ -153,11 +164,6 @@ export default function AudioPlayer({
 
     setVolume(newVolume);
   }
-
-
-  /*
-   * Audio events
-   */
 
   function handleLoadStart() {
     setIsLoading(true);
@@ -181,6 +187,9 @@ export default function AudioPlayer({
   }
 
   function handlePause() {
+    if (isSwitchingRef.current) {
+      return;
+    }
     setIsPlaying(false);
   }
 
@@ -192,226 +201,133 @@ export default function AudioPlayer({
   function handleError() {
     setIsPlaying(false);
     setIsLoading(false);
-
-    setError(
-      "The radio stream could not be played."
-    );
+    setError("The radio stream could not be played.");
   }
 
-
-  /*
-   * Don't show the player until
-   * a station has been selected.
-   */
   if (!station) {
     return null;
   }
 
+  const stationName = station.name || "Unknown Station";
 
   return (
-    <div className="mt-6 overflow-hidden rounded-2xl border border-slate-500 bg-slate-700 shadow-lg">
-
-      {/* =========================
-          Station Information
-      ========================== */}
-      <div className="flex items-center gap-4 p-4">
-
-        {/* Station Logo */}
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm">
-
-          {station.favicon ? (
-            <img
-              src={station.favicon}
-              alt={`${station.name || "Station"} logo`}
-              className="h-full w-full object-contain"
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
-            />
-          ) : (
-            <span className="text-2xl">
-              📻
-            </span>
-          )}
-
-        </div>
-
-
-        {/* Station Name */}
-        <div className="min-w-0 flex-1">
-
-          <div className="flex items-center gap-2">
-
-            {/* Status dot */}
-            <span
-              className={`h-2.5 w-2.5 rounded-full ${
-                error
-                  ? "bg-red-500"
-                  : isPlaying
-                    ? "animate-pulse bg-green-400"
-                    : isLoading
-                      ? "animate-pulse bg-yellow-400"
-                      : "bg-slate-400"
-              }`}
-            />
-
-            <p className="text-xs font-medium uppercase tracking-wider text-slate-300">
-              {error
-                ? "Error"
-                : isLoading
-                  ? "Connecting..."
-                  : isPlaying
-                    ? "Live"
-                    : "Ready"}
-            </p>
-
-          </div>
-
-
-          <h3 className="mt-1 truncate text-lg font-semibold text-white">
-            {station.name || "Unknown Station"}
-          </h3>
-
-
-          {station.country && (
-            <p className="truncate text-sm text-slate-300">
-              {station.country}
-            </p>
-          )}
-
-        </div>
-
-
-        {/* Play / Pause */}
-        <button
-          type="button"
-          onClick={togglePlay}
-          disabled={isLoading}
-          aria-label={
-            isPlaying
-              ? "Pause station"
-              : "Play station"
-          }
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-slate-900 text-lg text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
-        >
-
-          {isLoading ? (
-            <span className="h-5 w-5 animate-spin rounded-full border-2 border-slate-500 border-t-white" />
-          ) : isPlaying ? (
-            "⏸"
-          ) : (
-            "▶"
-          )}
-
-        </button>
-
-      </div>
-
-
-      {/* =========================
-          Error
-      ========================== */}
+    <aside
+      aria-label="Audio player"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--border-subtle)] bg-[var(--player-bg)] text-[var(--player-text)] shadow-[var(--shadow-heavy)] backdrop-blur-md"
+    >
       {error && (
-        <div className="mx-4 mb-4 flex items-center gap-2 rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
-
-          <span>
-            ⚠️
-          </span>
-
-          <span>
-            {error}
-          </span>
-
+        <div
+          role="alert"
+          className="border-b border-[#f3727f]/30 bg-[#f3727f]/15 px-4 py-1.5 text-center text-xs font-medium text-[#f3727f]"
+        >
+          {error}
         </div>
       )}
 
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        {/* Left: Station Info */}
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white/10">
+            {station.favicon ? (
+              <img
+                src={station.favicon}
+                alt={`${stationName} logo`}
+                className="h-full w-full object-contain p-0.5"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+            ) : (
+              <span aria-hidden="true" className="text-xl">
+                📻
+              </span>
+            )}
+          </div>
 
-      {/* =========================
-          Controls
-      ========================== */}
-      <div className="border-t border-slate-500/50 bg-slate-800/50 px-4 py-3">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 rounded-full ${
+                  error
+                    ? "bg-[#f3727f]"
+                    : isPlaying
+                      ? "animate-pulse bg-[var(--accent)]"
+                      : isLoading
+                        ? "animate-pulse bg-[#ffa42b]"
+                        : "bg-[var(--player-muted)]"
+                }`}
+              />
+              <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[var(--player-muted)]">
+                {error
+                  ? "Error"
+                  : isLoading
+                    ? "Connecting"
+                    : isPlaying
+                      ? "Live"
+                      : "Ready"}
+              </span>
+            </div>
+            <p className="truncate text-sm font-bold text-[var(--player-text)]">
+              {stationName}
+            </p>
+            {station.country && (
+              <p className="truncate text-xs text-[var(--player-muted)]">
+                {station.country}
+              </p>
+            )}
+          </div>
+        </div>
 
-        <div className="flex items-center gap-3">
+        {/* Center: Play/Pause */}
+        <div className="flex shrink-0 items-center justify-center">
+          <button
+            type="button"
+            onClick={togglePlay}
+            disabled={isLoading}
+            aria-label={isPlaying ? `Pause ${stationName}` : `Play ${stationName}`}
+            className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-text)] shadow-[var(--shadow-medium)] transition hover:scale-105 hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isLoading ? (
+              <span className="h-5 w-5 animate-spin rounded-full border-2 border-[var(--accent-text)]/30 border-t-[var(--accent-text)]" />
+            ) : isPlaying ? (
+              <PauseIcon />
+            ) : (
+              <span className="ml-0.5">
+                <PlayIcon />
+              </span>
+            )}
+          </button>
+        </div>
 
-          {/* Mute */}
+        {/* Right: Volume */}
+        <div className="hidden flex-1 items-center justify-end gap-2.5 sm:flex">
           <button
             type="button"
             onClick={toggleMute}
-            aria-label={
-              isMuted
-                ? "Unmute"
-                : "Mute"
-            }
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-lg text-slate-200 transition hover:bg-slate-700"
+            aria-label={isMuted ? "Unmute audio" : "Mute audio"}
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--player-text)] transition hover:bg-white/10"
           >
-            {isMuted || volume === 0
-              ? "🔇"
-              : volume < 0.5
-                ? "🔉"
-                : "🔊"}
+            <VolumeIcon muted={isMuted} volume={volume} />
           </button>
 
-
-          {/* Volume */}
           <input
             type="range"
             min="0"
             max="1"
             step="0.01"
-            value={
-              isMuted
-                ? 0
-                : volume
-            }
+            value={isMuted ? 0 : volume}
             onChange={handleVolumeChange}
             aria-label="Volume"
-            className="h-1.5 w-32 cursor-pointer accent-white"
+            className="h-1.5 w-24 cursor-pointer accent-[var(--accent)] md:w-28"
           />
 
-
-          {/* Volume Percentage */}
-          <span className="w-10 text-right text-xs text-slate-400">
-            {Math.round(
-              (isMuted ? 0 : volume) * 100
-            )}
-            %
+          <span className="w-9 text-right text-xs font-medium text-[var(--player-muted)]">
+            {Math.round((isMuted ? 0 : volume) * 100)}%
           </span>
-
-
-          {/* Status */}
-          <div className="ml-auto flex items-center gap-2 text-xs text-slate-400">
-
-            {isLoading && (
-              <>
-                <span className="h-2 w-2 animate-pulse rounded-full bg-yellow-400" />
-                Connecting
-              </>
-            )}
-
-            {!isLoading &&
-              isPlaying &&
-              !error && (
-                <>
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-green-400" />
-                  Streaming
-                </>
-              )}
-
-            {!isLoading &&
-              !isPlaying &&
-              !error &&
-              "Ready"}
-
-          </div>
-
         </div>
-
       </div>
 
-
-      {/* =========================
-          Actual Audio Element
-      ========================== */}
       <audio
         ref={audioRef}
         preload="none"
@@ -423,7 +339,6 @@ export default function AudioPlayer({
         onPause={handlePause}
         onError={handleError}
       />
-
-    </div>
+    </aside>
   );
 }
