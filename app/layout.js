@@ -15,29 +15,67 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Audiophile — Stream Popular Radio Stations Worldwide",
+  metadataBase: new URL("https://drawsoundly.space"),
+  title: "Online Radio | Free Online Music Streaming - Audiophile",
   description:
-    "Discover and stream popular live radio stations from around the world. Listen to music, news, and talk radio directly in your browser with Audiophile.",
+    "Listen to online radio free with Audiophile. Stream free online music including jazz, country, rock, pop, EDM, and more from France, India, and worldwide. Enjoy music streaming free without registration.",
   keywords: [
-    "audiophile",
-    "live radio",
     "online radio",
-    "internet radio",
-    "radio stations",
-    "music streaming",
-    "world radio",
+    "online music",
+    "free online music",
+    "online radio free",
+    "music streaming free",
+    "free music",
+    "free music jazz",
+    "free music country",
+    "free music france",
+    "free music india",
+    "free music edm",
+    "free music rock",
+    "free music pop",
   ],
   openGraph: {
-    title: "Audiophile — Stream Popular Radio Stations Worldwide",
+    title: "Online Radio | Free Online Music Streaming - Audiophile",
     description:
-      "Discover and stream popular live radio stations from around the world directly in your browser.",
+      "Listen to online radio free with Audiophile. Stream free online music including jazz, country, rock, pop, EDM, and more from France, India, and worldwide.",
     type: "website",
+    url: "https://drawsoundly.space",
+    siteName: "Audiophile",
+    locale: "en_US",
+    images: [
+      {
+        url: "/audio_icon.svg",
+        width: 600,
+        height: 600,
+        alt: "Audiophile Online Radio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Audiophile — Stream Popular Radio Stations Worldwide",
+    title: "Online Radio | Free Online Music Streaming - Audiophile",
     description:
-      "Discover and stream popular live radio stations from around the world directly in your browser.",
+      "Listen to online radio free with Audiophile. Stream free online music including jazz, country, rock, pop, EDM, and more from France, India, and worldwide.",
+    images: ["/audio_icon.svg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/audio_icon.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/favicon.ico", type: "image/x-icon" },
+    ],
+    apple: [{ url: "/audio_icon.svg" }],
+    other: [{ rel: "shortcut icon", url: "/audio_icon.svg" }],
   },
 };
 

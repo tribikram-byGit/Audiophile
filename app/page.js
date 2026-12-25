@@ -13,6 +13,219 @@ const SEARCH_OPTIONS = [
   { value: "tag", label: "Genre" },
 ];
 
+const seoIntro = (
+  <>
+    <section
+      aria-labelledby="about-heading"
+      className="mb-8 rounded-xl border border-[var(--border-subtle)] bg-[var(--background)] p-6 shadow-[var(--shadow-medium)] sm:p-8"
+    >
+      <h2
+        id="about-heading"
+        className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl mb-6"
+      >
+        Online Radio — Free Online Music Streaming for Everyone
+      </h2>
+
+      <p className="text-sm leading-7 text-[var(--muted)] mb-6">
+        Welcome to Audiophile, your premier destination for{" "}
+        <strong className="text-[var(--foreground)]">online radio</strong> and{" "}
+        <strong className="text-[var(--foreground)]">free online music</strong>
+        streaming. Whether you are searching for{" "}
+        <strong className="text-[var(--foreground)]">online radio free</strong>
+        stations or want to explore{" "}
+        <strong className="text-[var(--foreground)]">music streaming free</strong>
+        across every genre imaginable, our platform puts thousands of live
+        stations at your fingertips. No registration, no downloads, and no
+        subscriptions — just instant access to the best{" "}
+        <strong className="text-[var(--foreground)]">free music</strong> from
+        around the world.
+      </p>
+    </section>
+  </>
+);
+
+const seoBody = (
+  <>
+    <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)] mb-3">
+      What Is Online Radio?
+    </h3>
+    <p className="text-sm leading-7 text-[var(--muted)] mb-6">
+      Online radio is the modern evolution of traditional broadcasting. Instead
+      of relying on AM or FM signals, online radio stations stream audio over
+      the internet, which means you can tune in from anywhere with a web
+      browser. Audiophile aggregates popular internet radio stations so you can
+      discover new music, catch global news, and enjoy talk shows without
+      installing any app. It is the simplest way to enjoy{" "}
+      <em className="text-[var(--foreground)]">online radio free</em> on your
+      desktop, tablet, or mobile device.
+    </p>
+
+    <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)] mb-3">
+      Free Online Music for Every Mood
+    </h3>
+    <p className="text-sm leading-7 text-[var(--muted)] mb-6">
+      Our catalog is built around <strong className="text-[var(--foreground)]">free online music</strong>
+      that fits every moment of your day. Whether you need upbeat energy for a
+      workout, calming melodies for focus, or nostalgic hits for a road trip,
+      Audiophile delivers. Because all streams are available as{" "}
+      <strong className="text-[var(--foreground)]">music streaming free</strong>,
+      you can explore new artists and genres without paying a single penny. The
+      platform is designed so that discovering your next favorite station takes
+      just one click.
+    </p>
+
+    <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)] mb-3">
+      Explore Free Music by Genre
+    </h3>
+    <p className="text-sm leading-7 text-[var(--muted)] mb-6">
+      Audiophile organizes stations so you can jump straight into the kind of{" "}
+      <strong className="text-[var(--foreground)]">free music</strong> you
+      love. From smooth improvisation to high-energy dance beats, our genre
+      categories cover the most popular sounds worldwide:
+    </p>
+
+    <ul className="space-y-2 mb-6 text-sm leading-6 text-[var(--muted)] list-disc pl-6">
+      <li>
+        <strong className="text-[var(--foreground)]">Free music jazz:</strong>
+        Relax with smooth saxophone solos, swinging rhythms, and classic vocal
+        performances from legendary jazz clubs and modern fusion stations.
+      </li>
+      <li>
+        <strong className="text-[var(--foreground)]">Free music country:</strong>
+        Enjoy heartfelt storytelling, acoustic guitars, and timeless
+        honky-tonk tunes from country stations across the globe.
+      </li>
+      <li>
+        <strong className="text-[var(--foreground)]">Free music EDM:</strong>
+        Feel the pulse of electronic dance music with pulsing synths,
+        festival anthems, and non-stop club mixes perfect for energy and
+        focus.
+      </li>
+      <li>
+        <strong className="text-[var(--foreground)]">Free music rock:</strong>
+        Crank up the volume with classic rock riffs, alternative anthems,
+        punk energy, and hard-hitting metal from dedicated rock stations.
+      </li>
+      <li>
+        <strong className="text-[var(--foreground)]">Free music pop:</strong>
+        Stay current with chart-topping hits, catchy melodies, and the
+        biggest pop stars from every decade, streaming free around the clock.
+      </li>
+    </ul>
+
+    <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)] mb-3">
+      Global Free Online Music — France, India, and Beyond
+    </h3>
+    <p className="text-sm leading-7 text-[var(--muted)] mb-6">
+      Music has no borders, and neither does Audiophile. Our directory features
+      stations from dozens of countries, making it easy to explore{" "}
+      <strong className="text-[var(--foreground)]">free music france</strong>
+      with its rich chanson and electronic heritage, or tune into{" "}
+      <strong className="text-[var(--foreground)]">free music india</strong>
+      for Bollywood soundtracks, classical ragas, and contemporary pop. Wherever
+      you are in the world, our global lineup brings international cultures
+      straight to your speakers through high-quality internet radio streams.
+    </p>
+
+    <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)] mb-3">
+      Why Choose Audiophile for Music Streaming Free?
+    </h3>
+    <p className="text-sm leading-7 text-[var(--muted)] mb-6">
+      Unlike locked-down streaming apps that require monthly subscriptions,
+      Audiophile is built for open access. Our key advantages include:
+    </p>
+
+    <ul className="space-y-2 mb-6 text-sm leading-6 text-[var(--muted)] list-disc pl-6">
+      <li>
+        Instant <strong className="text-[var(--foreground)]">online radio
+        free</strong> playback with no account required.
+      </li>
+      <li>
+        A fixed bottom player so your music keeps playing while you browse
+        more stations.
+      </li>
+      <li>
+        Search stations by name, country, or genre to find exactly what you
+        want.
+      </li>
+      <li>
+        Responsive design that works flawlessly on desktop, tablet, and
+        mobile browsers.
+      </li>
+      <li>
+        Curated genre categories including jazz, country, rock, pop, EDM,
+        and international stations.
+      </li>
+    </ul>
+
+    <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)] mb-3">
+      How to Start Listening to Free Online Music
+    </h3>
+    <ol className="space-y-2 mb-6 text-sm leading-6 text-[var(--muted)] list-decimal pl-6">
+      <li>
+        Browse the station grid or use the search bar to find a station.
+      </li>
+      <li>
+        Click the play button on any station card.
+      </li>
+      <li>
+        The Audiophile player appears at the bottom of your screen — no
+        scrolling required.
+      </li>
+      <li>
+        Adjust volume, mute, or switch stations anytime while continuing to
+        browse.
+      </li>
+    </ol>
+
+    <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)] mb-3">
+      Frequently Asked Questions
+    </h3>
+
+    <div className="space-y-4">
+      <div>
+        <h4 className="text-sm font-bold text-[var(--foreground)] mb-1">
+          Is Audiophile really free online music?
+        </h4>
+        <p className="text-sm text-[var(--muted)]">
+          Yes. All stations on Audiophile are available as{" "}
+          <strong className="text-[var(--foreground)]">music streaming free</strong>.
+          There are no subscription fees or hidden charges to listen.
+        </p>
+      </div>
+      <div>
+        <h4 className="text-sm font-bold text-[var(--foreground)] mb-1">
+          Can I listen to online radio free on mobile?
+        </h4>
+        <p className="text-sm text-[var(--muted)]">
+          Absolutely. Audiophile works directly in your mobile browser, so you
+          can stream free online music on iOS and Android without downloading
+          an app.
+        </p>
+      </div>
+      <div>
+        <h4 className="text-sm font-bold text-[var(--foreground)] mb-1">
+          What genres are available?
+        </h4>
+        <p className="text-sm text-[var(--muted)]">
+          You can explore free music jazz, free music country, free music rock,
+          free music pop, free music EDM, and international stations including
+          free music france and free music india.
+        </p>
+      </div>
+      <div>
+        <h4 className="text-sm font-bold text-[var(--foreground)] mb-1">
+          Do I need to create an account?
+        </h4>
+        <p className="text-sm text-[var(--muted)]">
+          No registration is required. Just open the site, pick a station, and
+          start listening to online radio immediately.
+        </p>
+      </div>
+    </div>
+  </>
+);
+
 export default function Home() {
   const [stations, setStations] = useState([]);
   const [currentStation, setCurrentStation] = useState(null);
@@ -101,7 +314,7 @@ export default function Home() {
       }`}
     >
       {/* Hero / Header Section */}
-      <section aria-labelledby="page-heading" className="mb-5">
+      <section aria-labelledby="page-heading" className="mb-6">
         <p className="text-xs font-bold uppercase tracking-[1.6px] text-[var(--muted)]">
           Live Worldwide
         </p>
@@ -111,20 +324,10 @@ export default function Home() {
               id="page-heading"
               className="text-2xl font-bold tracking-tight text-[var(--foreground)] sm:text-3xl"
             >
-              Discover Radio Stations
+              Online Radio — Free Online Music Streaming
             </h1>
             <p className="mt-1 text-sm text-[var(--muted)]">
-              {hasSearch ? (
-                <>
-                  Results for{" "}
-                  <span className="font-semibold text-[var(--foreground)]">
-                    “{trimmedAppliedQuery}”
-                  </span>{" "}
-                  in {searchLabel.toLowerCase()}
-                </>
-              ) : (
-                "Search by station, country, or genre and listen instantly."
-              )}
+              Search by station, country, or genre and listen instantly.
             </p>
           </div>
 
@@ -208,8 +411,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SEO Intro (kept at top) */}
+      {seoIntro}
+
       {/* Station Grid Section */}
-      <section aria-label="Radio stations" aria-busy={loading}>
+      <section aria-label="Radio stations" aria-busy={loading} className="mt-10">
+        <h2 className="sr-only">Radio Stations</h2>
+
         {loading && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
@@ -276,6 +484,11 @@ export default function Home() {
             </nav>
           </>
         )}
+      </section>
+
+      {/* SEO Body (below channel list) */}
+      <section className="mt-12 rounded-xl border border-[var(--border-subtle)] bg-[var(--background)] p-6 shadow-[var(--shadow-medium)] sm:p-8">
+        {seoBody}
       </section>
 
       {/* Fixed Bottom Audio Player */}

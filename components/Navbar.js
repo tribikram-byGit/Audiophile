@@ -72,12 +72,11 @@ export default function Navbar() {
           href="/"
           className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-[var(--foreground)] transition hover:opacity-90"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)] text-sm font-bold text-[var(--accent-text)] shadow-sm"
-          >
-            ♪
-          </span>
+          <img
+            src="/audio_icon.svg"
+            alt="Audiophile logo"
+            className="h-8 w-8 rounded-full shadow-sm"
+          />
           <span>Audiophile</span>
         </Link>
 
