@@ -72,6 +72,14 @@ export default function Footer() {
                     Terms of Service
                   </Link>
                 </li>
+                <li>
+                  <Link
+                    href="/contact"
+                    className="text-sm text-[#d4d4d4] transition hover:text-[var(--accent)]"
+                  >
+                    Contact
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
